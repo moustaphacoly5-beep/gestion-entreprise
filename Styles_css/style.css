@@ -362,6 +362,53 @@ td.nombre { padding-right: 12px; }
     .entete-avec-action .bouton { width: 100%; }
 }
 
+/* Modifier */
+.valeur-lecture {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    background: var(--fond);
+    border-radius: 8px;
+    color: var(--gris);
+    font-weight: 600;
+}
+
+.aide { font-size: 13px; color: var(--gris); }
+
+/* suprimer */
+.bouton-danger { background: #A32626; }
+.bouton-danger:hover { background: #7F1D1D; }
+
+.lien-danger { color: var(--rouge-texte); margin-left: 14px; }
+
+.message-attention {
+    background: var(--ambre-clair);
+    color: var(--ambre);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0 20px;
+}
+
+.message-attention ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* Mouvement */
+.champ-large { grid-column: 1 / -1; }
+
+.badge.entree     { background: var(--vert-clair); color: var(--vert-texte); }
+.badge.sortie     { background: var(--rouge-clair); color: var(--rouge-texte); }
+.badge.ajustement { background: #EEF0F2; color: #3A4452; }
+
+.message-succes {
+    background: var(--vert-clair);
+    color: var(--vert-texte);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+
 /* ============================================================
    TÉLÉPHONE (jusqu'à 600 px) : une seule colonne
    ============================================================ */

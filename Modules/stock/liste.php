@@ -74,8 +74,10 @@ include __DIR__ . '/../../Inclusions/header.php';
                             <?php endif; ?>
                         </td>
                         <td>
-                            <a class="lien-action" href="modifier.php?id=<?= (int)$m['id'] ?>">Modifier</a>
-                        </td>
+                        <a class="lien-action" href="modifier.php?id=<?= (int)$m['id'] ?>">Modifier</a>
+                        <a class="lien-action lien-danger" href="supprimer.php?id=<?= (int)$m['id'] ?>">Supprimer</a>
+                        <a class="lien-action" style="margin-left:14px" href="mouvements.php?matiere_id=<?= (int)$m['id'] ?>">Mouvements</a>
+                    </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
