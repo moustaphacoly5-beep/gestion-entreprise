@@ -1,0 +1,392 @@
+:root{
+    --largeur-menu:250px;
+}
+body{
+    background-color: rgb(255, 255, 255);
+    border: none;
+    margin: 0;
+    line-height: 1.5;
+}
+.sidebar{
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    background-color: rgba(157, 3, 3, 0.934);
+    color: #f5eeee;
+    width: 100px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    /* text-align: center; */
+    height: 537px;
+    top: 0;
+    overflow-y: auto;
+}
+.sidebar h3 {
+    margin: 0 0 32px;
+    padding: 0 16px;
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 700;
+    text-align: center;
+    color: hsl(20, 100%, 52%);
+}
+.sidebar ul{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 6px;
+}
+   
+.sidebar ul a{
+    display: block;
+    padding: 13px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    color: #fcfafa;
+    font-weight: 500;  
+}
+.sidebar ul a:hover{
+    background-color: #7b0000;
+}
+.sidebar ul a .actif{
+    background-color: #d7ad03;
+    font-weight: 600;
+}
+.sidebar a:focus-visible,
+.button:focus-visible {
+    outline: 3px solid rgb(255, 80, 98);
+    outline-offset: 2px;
+}
+
+/* zone de contenus */
+.contenu{
+    margin-left: var(--largeur-menu);
+    padding: 36px 40px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.entete-page h1{
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.entete-page p{
+    margin: 6px 0 0;
+    color: hsl(20, 100%, 52%);
+
+}
+.entete-avec-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* ---------- Indicateurs (tableau de bord) ---------- */
+.indicateurs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.indicateur {
+    background: var(--blanc);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 1px 3px rgba(22, 48, 43, .08);
+}
+
+.indicateur .libelle {
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.indicateur .valeur {
+    margin-top: 10px;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.indicateur.alerte { background: var(--ambre-clair); }
+
+.indicateur.alerte .libelle,
+.indicateur.alerte .valeur { color: var(--ambre); }
+
+/* ---------- Cartes ---------- */
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+}
+
+.carte {
+    background: var(--blanc);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(22, 48, 43, .08);
+}
+
+.carte h2 {
+    margin: 0 0 18px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ---------- Tableaux ---------- */
+.tableau-conteneur { overflow-x: auto; }
+
+table {
+    width: 100%;
+    min-width: 440px;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 8px 12px 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gris);
+}
+
+td {
+    padding: 14px 12px 14px 0;
+    border-top: 1px solid var(--trait);
+}
+
+tbody tr:hover td { background: #F8FAF9; }
+
+.nombre { text-align: right; }
+th.nombre { padding-right: 12px; }
+td.nombre { padding-right: 12px; }
+
+/* ---------- Pastilles de statut ---------- */
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge.en-cours { background: var(--vert-clair); color: var(--vert-texte); }
+.badge.planifie { background: #EEF0F2; color: #3A4452; }
+.badge.ok       { background: var(--vert-clair); color: var(--vert-texte); }
+.badge.bas      { background: var(--ambre-clair); color: var(--ambre); }
+
+/* ---------- Alertes de stock (tableau de bord) ---------- */
+.liste-alertes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.liste-alertes li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--trait);
+}
+
+.liste-alertes li:last-child { border-bottom: 0; padding-bottom: 0; }
+.liste-alertes .niveau { color: var(--ambre); font-weight: 600; white-space: nowrap; }
+
+/* ---------- Boutons et liens d'action ---------- */
+.bouton {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--vert);
+    color: #080c89;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton:hover { background: var(--vert-texte); }
+
+.bouton-secondaire {
+    padding: 12px 18px;
+    color: var(--gris);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bouton-secondaire:hover { text-decoration: underline; }
+
+.lien-action {
+    color: var(--vert-texte);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.lien-action:hover { text-decoration: underline; }
+
+/* ---------- Formulaires (ajouter.php) ---------- */
+.formulaire {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 760px;
+}
+
+.champ { display: flex; flex-direction: column; gap: 6px; }
+.champ label { font-size: 14px; font-weight: 600; }
+
+.champ input,
+.champ select {
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid #AEB8B5;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    background: var(--blanc);
+    color: var(--texte);
+}
+
+.champ input:focus-visible,
+.champ select:focus-visible {
+    outline: 3px solid #9ED8C8;
+    outline-offset: 1px;
+    border-color: var(--vert);
+}
+
+.actions-formulaire {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.message-erreur {
+    background: var(--rouge-clair);
+    color: var(--rouge-texte);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+}
+
+.message-erreur ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* ---------- Pied de page ---------- */
+.pied-de-page {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 13px;
+    color: var(--gris);
+}
+
+
+
+
+/* ============================================================
+   TABLETTE (jusqu'à 1100 px) : menu plus étroit, grilles à 2 colonnes
+   ============================================================ */
+@media (max-width: 1100px) {
+    :root { --largeur-menu: 210px; }
+
+    .sidebar { padding: 24px 12px; }
+    .sidebar h2 { font-size: 18px; margin-bottom: 24px; padding: 0 12px; }
+    .sidebar ul a { padding: 12px 12px; font-size: 14px; }
+
+    .contenu { padding: 28px 24px; }
+    .entete-page h1 { font-size: 26px; }
+
+    .indicateurs { grid-template-columns: repeat(2, 1fr); }
+    .deux-colonnes { grid-template-columns: 1fr; }
+    .formulaire { max-width: none; }
+}
+
+/* ============================================================
+   PETITE TABLETTE ET TÉLÉPHONE (jusqu'à 800 px) :
+   le menu passe en haut de l'écran, défilable de gauche à droite
+   ============================================================ */
+@media (max-width: 800px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 16px 12px 12px;
+    }
+
+    .sidebar h2 { font-size: 18px; margin: 0 0 12px; padding: 0 6px; }
+
+    .sidebar ul {
+        flex-direction: row;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar ul li { flex: 0 0 auto; }
+
+    .sidebar ul a {
+        padding: 12px 16px;
+        white-space: nowrap;
+    }
+
+    .contenu {
+        margin-left: 0;
+        padding: 22px 16px;
+        min-height: 0;
+        gap: 22px;
+    }
+
+    .carte { padding: 18px; }
+
+    /* Les tableaux défilent de gauche à droite sans casser les lignes */
+    th, td { white-space: nowrap; }
+
+    /* Boutons faciles à toucher */
+    .entete-avec-action .bouton { width: 100%; }
+}
+
+/* ============================================================
+   TÉLÉPHONE (jusqu'à 600 px) : une seule colonne
+   ============================================================ */
+@media (max-width: 600px) {
+    .entete-page h1 { font-size: 24px; }
+
+    .indicateurs { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .indicateur { padding: 16px; }
+    .indicateur .valeur { font-size: 30px; }
+
+    .formulaire { grid-template-columns: 1fr; gap: 16px; }
+
+    /* 16 px évite que le téléphone agrandisse la page au clic */
+    .champ input,
+    .champ select { height: 50px; font-size: 16px; }
+
+    .actions-formulaire { flex-direction: column; align-items: stretch; }
+    .actions-formulaire .bouton { width: 100%; }
+    .bouton-secondaire { text-align: center; }
+}
+
+@media (max-width: 380px) {
+    .indicateurs { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
