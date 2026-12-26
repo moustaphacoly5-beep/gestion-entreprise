@@ -408,6 +408,20 @@ td.nombre { padding-right: 12px; }
     font-weight: 600;
 }
 
+/* RECETTES */
+.bouton-lien {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+@media (min-width: 1001px) {
+    .indicateurs.trois { grid-template-columns: repeat(3, 1fr); }
+}
+
 
 /* ============================================================
    TÉLÉPHONE (jusqu'à 600 px) : une seule colonne
