@@ -5,7 +5,7 @@ $page_active = 'stock';
 $titre_page = 'Aouter une matière première';
 
 function lire_nombre($texte) {
-    $texte = str_replace([' ',','], $texte);
+    $texte = str_replace([' ',','], ['','.'], $texte);
     return (is_numeric($texte) && $texte >= 0) ? (float)$texte : null;
 }
 
@@ -29,7 +29,7 @@ if ($_SERVER ['REQUEST_METHOD'] === 'POST') {
         $valeurs[$cle] = trim($_POST[$cle] ?? '');
     }
 
-    if ($valeurs['reference'] === '' || mb_strlen($valeurs['reerence']) > 50) {
+    if ($valeurs['reference'] === '' || mb_strlen($valeurs['reference']) > 50) {
      $valeures[] = "La référence est obligatoire (50 caractéres maximum).";  
     }
     
@@ -41,9 +41,9 @@ if ($_SERVER ['REQUEST_METHOD'] === 'POST') {
         $erreurs[] = "L'unité est obligatoire (20 caractères maximum).";
     }
 
-$quantite = lire_nombre($valeurs['quantie_stock']);
-$seuil    = lire_nombre($valeure['seuil_alerte']) ;
-$prix     =lire_nombre($valeure['prix_unitaire']) ; 
+$quantite = lire_nombre($valeurs['quantite_stock']);
+$seuil    = lire_nombre($valeurs['seuil_alerte']) ;
+$prix     =lire_nombre($valeurs['prix_unitaire']) ; 
 
 if ($quantite === null) { $erreurs[] = "La quantité doit être un nombre positif.";}
 if ($seuil === null)    { $erreurs[] = "Le seuil d'alerte doit être un nombre positif."; }

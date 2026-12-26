@@ -6,7 +6,7 @@ $titre_page = 'stock';
 
 // Récupèrations des matières premières avec le nom de leur fournisseur
 $requete = $pdo->query(
-"SELECT m.id, m.reference, m.nom, m.quantite_stock,
+"SELECT m.id, m.reference, m.nom, m.unite, m.quantite_stock,
 m.seuil_alerte, m.prix_unitaire, f.nom AS fournisseur
 FROM matieres_premieres m
 LEFT JOIN fournisseurs f ON f.id = m.fournisseur_id
