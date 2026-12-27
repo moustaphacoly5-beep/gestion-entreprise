@@ -21,7 +21,7 @@ function lien_actif($nom, $page_active) {
         <ul>
         <li><a href="<?= $base?>index.php"<?= lien_actif('accueil', $page_active) ?>>Tableau de bord</a></li>
         <li><a href="<?= $base ?>Modules/stock/liste.php"<?=lien_actif('Stock', $page_active) ?>>Stock</a></li>
-        <li><a href="#"<?=lien_actif('Produits', $page_active) ?>>Produits</a></li>
+        <li><a href="<?= $base ?>Modules/produits/liste.php"<?=lien_actif('Produits', $page_active) ?>>Produits</a></li>
         <li><a href="#"<?=lien_actif('Commandes', $page_active) ?>>Commandes & Factures</a></li>
         <li><a href="#"<?=lien_actif('Employés', $page_active) ?>>Employés & Planning</a></li>
         </ul>
